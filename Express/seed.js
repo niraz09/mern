@@ -31,17 +31,17 @@ const adminPassword = process.env.ADMIN_PASSWORD || "admin123"
 let admin = await User.findOne({ email: adminEmail })
 if (!admin) {
     admin = await User.create({ name: "Strings&Harmony Shop", email: adminEmail, password: await bcrypt.hash(adminPassword, 10), role: "admin" })
-    console.log(`admin created: ${adminEmail} / ${adminPassword}`)
+    console.log(`admin created: ${adminEmail}`)
 } else {
     console.log("admin already exists")
 }
 
-const demoEmail = "seller@stringsandharmony.com"
-const demoPassword = "seller123"
+const demoEmail = (process.env.DEMO_EMAIL || "seller@stringsandharmony.com").toLowerCase()
+const demoPassword = process.env.DEMO_PASSWORD || "seller123"
 let demo = await User.findOne({ email: demoEmail })
 if (!demo) {
     demo = await User.create({ name: "Demo Seller", email: demoEmail, password: await bcrypt.hash(demoPassword, 10) })
-    console.log(`demo seller created: ${demoEmail} / ${demoPassword}`)
+    console.log(`demo seller created: ${demoEmail}`)
 } else {
     console.log("demo seller already exists")
 }
