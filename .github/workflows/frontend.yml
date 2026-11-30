@@ -96,6 +96,17 @@ jobs:
           sudo cp -a "$frontend_dir/dist/." /var/www/stringsandharmony/
           sudo chown -R www-data:www-data /var/www/stringsandharmony
           sudo systemctl restart stringsandharmony.service
-          curl -fsS http://127.0.0.1:8000/
+          ready=0
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            sudo systemctl status stringsandharmony.service --no-pager
+            exit 1
+          fi
           curl -fsS -o /dev/null http://127.0.0.1/api/
           REMOTE
